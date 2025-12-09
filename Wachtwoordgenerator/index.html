@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wachtwoordgenerator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="webapp-container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Wachtwoordgenerator</h1>
+                <p class="tagline">Veilige wachtwoorden in één klik</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generator">
+                <span class="tab-icon">🔐</span>
+                Generator
+            </button>
+            <button class="tab-btn" data-tab="info">
+                <span class="tab-icon">ℹ️</span>
+                Info
+            </button>
+        </div>
+
+        <div class="content-area">
+            <!-- Generator Tab -->
+            <div class="tab-content active" id="generator">
+                <div class="generator-section">
+                    <div class="control-panel">
+                        <div class="setting-group">
+                            <label for="length">Lengte: <span id="lengthValue">16</span></label>
+                            <input type="range" id="length" min="4" max="32" value="16">
+                        </div>
+
+                        <div class="checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span>Hoofdletters (A-Z)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span>Kleine letters (a-z)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="numbers" checked>
+                                <span>Cijfers (0-9)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="special" checked>
+                                <span>Speciale tekens (!@#$%^&*)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="dutchWords">
+                                <span>Nederlandse woorden</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="btn-generate">Genereer wachtwoord</button>
+
+                    <div class="password-display-large">
+                        <input type="text" id="password" readonly placeholder="Je wachtwoord wordt hier weergegeven">
+                        <button id="copyBtn" class="btn-copy-large">
+                            📋 Kopiëren
+                        </button>
+                    </div>
+
+                    <div id="feedback" class="feedback"></div>
+
+                    <div class="strength-section">
+                        <label>Sterkte:</label>
+                        <div class="meter">
+                            <div id="strengthBar" class="strength-bar"></div>
+                        </div>
+                        <span id="strengthText" class="strength-text"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Tab -->
+            <div class="tab-content" id="info">
+                <div class="info-section">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">🔐</div>
+                            <h3>Veilig</h3>
+                            <p>Willekeurig gegenereerde wachtwoorden met cryptografische willekeur</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⚙️</div>
+                            <h3>Aanpasbaar</h3>
+                            <p>Kies je eigen karaktertypes en wachtwoordlengte</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">📋</div>
+                            <h3>Gemakkelijk</h3>
+                            <p>Kopiëer met één klik naar je klembord</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🇳🇱</div>
+                            <h3>Nederlands</h3>
+                            <p>Genereer wachtwoorden met Nederlandse woorden</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🌐</div>
+                            <h3>Privacy</h3>
+                            <p>Alles gebeurt lokaal in je browser, niks wordt opgeslagen</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⚡</div>
+                            <h3>Snel</h3>
+                            <p>Direct resultaat zonder vertraging of uploads</p>
+                        </div>
+                    </div>
+
+                    <div class="about-section">
+                        <h3>Over deze applicatie</h3>
+                        <p>Wachtwoordgenerator is een veilige, snelle en makkelijke manier om sterke wachtwoorden te maken. Met deze tool kun je:</p>
+                        <ul>
+                            <li>Wachtwoorden genereren van 4 tot 32 tekens</li>
+                            <li>Kiezen welke karaktertypes je wilt gebruiken</li>
+                            <li>Nederlandse woorden gebruiken voor makkelijker te onthouden wachtwoorden</li>
+                            <li>De sterkte van je wachtwoord zien</li>
+                            <li>Wachtwoorden veilig kopiëren naar je klembord</li>
+                        </ul>
+                        <p class="copyright">&copy; 2025 Pascal Koster. Alle rechten voorbehouden.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
